@@ -1,0 +1,65 @@
+---
+title: "PLOT"
+format: html
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+Plotting 
+
+Fit model
+
+```{r}
+#| include: false
+bikedata <- read.csv("bikedata.csv")
+library(tidyverse)
+```
+
+Stratified bar plot
+
+```{r}
+multiplots <- bikedata %>% filter(!(weekday %in% c("Sat", "Sun")), holiday==FALSE) %>% 
+  group_by(weekday) %>% 
+  summarise(avg_cyclists = mean(cyclists),
+            avg_temperatur = mean(temperature)) 
+  
+multiplot <- multiplots %>% pivot_longer(
+    cols = c(avg_cyclists, avg_temperatur),
+    names_to = "metric",
+    values_to = "value") %>% 
+  ggplot(aes(x=weekday, y=value, fill=metric)) + geom_col()+
+  facet_wrap(~metric, scales="free_y")
+```
+
+results
+
+```{r}
+multiplot
+```
+
+## Example for scatter plot code
+```{r}
+bikedata <- bikedata %>%
+  mutate(timestamp = ymd_hms(timestamp, truncated = 3))
+
+bikedata %>% mutate(daytime=hour(timestamp)) %>% 
+  group_by(daytime) %>% 
+  summarise(avg_cyclists = mean(cyclists)) %>% 
+  slice_max(avg_cyclists)
+
+
+
+fairweather <- bikedata %>% filter(!(weekday %in% c("Sat", "Sun")), holiday==FALSE) %>% 
+  ggplot(aes(x=temperature, y=cyclists)) + 
+  geom_jitter(aes(color=weekday, alpha=0.2, size=5)) +
+  theme_minimal()
+
+```
+
+Colourful scatterplot
+
+```{r}
+fairweather
+```
+

@@ -1,0 +1,32 @@
+---
+title: "Welcome to My Website"
+subtitle: "Marie"
+output: html_document
+toc: false
+
+image: images/Foto
+about: 
+ template: marquee
+ image-shape: rounded
+---
+
+---
+
+## About Me
+
+Hi there! I'm Elmo. Professional in every aspect of life. I am passionate about data science and R programming, and I created this website to share my projects and insights with the world.
+
+![](images/foto1-01.png)
+
+
+## Dive into My R Projects
+
+Explore my portfolio of R projects.
+
+## Help
+
+If you're part of the R course, you can find additional tips and resources to help you create your own personalized website.
+
+## Connect with Me
+
+Interested in collaborating on a project or discussing data science topics? Connect with me on sesamestreet website. 

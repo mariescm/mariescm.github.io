@@ -1,0 +1,31 @@
+{
+    "id": "1EEA0112",
+    "path": "~/Marie's directory/about.qmd",
+    "project_path": "about.qmd",
+    "type": "quarto_markdown",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1772022760731.0,
+    "source_on_save": false,
+    "relative_order": 3,
+    "properties": {
+        "rmdVisualMode": "false",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "12,16",
+        "scrollLine": "0",
+        "rmdVisualWrapConfigured": "true",
+        "docOutlineVisible": "1",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "236:344"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1772026093,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1772026093017,
+    "read_only": false,
+    "read_only_alternatives": []
+}

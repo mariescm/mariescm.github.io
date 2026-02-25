@@ -1,0 +1,10 @@
+"0","multiplot <- multiplots %>% pivot_longer(
+    cols = c(avg_cyclists, avg_temperatur),
+    names_to = ""metric"",
+    values_to = ""value"") %>% 
+  ggplot(aes(x=weekday, y=value, fill=metric)) + geom_col()+
+  facet_wrap(~metric, scales=""free_y"")
+"
+"2","Error in multiplots %>% pivot_longer(cols = c(avg_cyclists, avg_temperatur),  : 
+  could not find function ""%>%""
+"

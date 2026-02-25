@@ -1,0 +1,77 @@
+---
+title: "Curriculum Vitae"
+page-layout: full
+toc: false
+format:
+  html:
+    theme: cosmo
+    css: cv-styles.css
+    page-layout: full
+---
+
+::::::::::::::::::::: cv-container
+# Marie Schmitt 
+
+## Master of Science Public Health
+**Bielefeld University**
+------------------------------------------------------------------------
+
+## Education
+
+::::: cv-item
+::: cv-left
+**PhD Applied Sciences in Sleep**\
+Bielefeld University, Germany
+:::
+
+::: cv-right
+10/2024 – Present
+:::
+:::::
+
+::::: cv-item
+::: cv-left
+**B.A. Social Work**\
+University of Applied Sciences Kiel, Germany
+:::
+
+::: cv-right
+09/2020 – 09/2024
+:::
+:::::
+
+
+------------------------------------------------------------------------
+
+## Professional Experience
+
+::::: cv-item
+::: cv-left
+**Research Assistant**\
+AG Allgemein- und Familienmedizin, Bielefeld University, Germany
+:::
+
+::: cv-right
+11/2025 – Present
+:::
+:::::
+
+::::: cv-item
+::: cv-left
+**Research Assistant**\
+AG4 Prävention und Gesundheitsförderung, Bielefeld University, Germany
+:::
+
+::: cv-right
+05/2025 – 10/2025
+:::
+:::::
+
+------------------------------------------------------------------------
+
+## Skills
+
+**Software:** RStudio, Stata, Microsoft Office
+
+
+:::::::::::::::::::::

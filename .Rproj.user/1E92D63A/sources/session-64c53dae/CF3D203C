@@ -1,0 +1,32 @@
+{
+    "id": "CF3D203C",
+    "path": "~/Marie's directory/index.qmd",
+    "project_path": "index.qmd",
+    "type": "quarto_markdown",
+    "hash": "0",
+    "contents": "",
+    "dirty": true,
+    "created": 1772022133585.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "rmdVisualMode": "false",
+        "source_window_id": "",
+        "Source": "Source",
+        "rmdVisualWrapConfigured": "true",
+        "docOutlineVisible": "1",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "110:930",
+        "cursorPosition": "16,188",
+        "scrollLine": "12",
+        "docOutlineSize": "70"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1772024987,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1772026293821,
+    "read_only": false,
+    "read_only_alternatives": []
+}

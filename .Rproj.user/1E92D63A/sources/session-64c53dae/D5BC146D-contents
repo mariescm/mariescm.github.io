@@ -1,0 +1,148 @@
+setwd("~/Documents/RKurs")
+
+bikedata <-read.csv("~/Documents/RKurs/bikedata.csv")
+
+df <- bikedata
+library(tidyverse)
+
+bikedata %>% 
+  filter(temperature > 20) %>%  ### nur die daten mit Temperatur über 20 
+  select(cyclists, temperature, weekday) %>%  ## nur spalten cyclist, temperature, weekday
+  arrange(desc(cyclists)) ### werden nach der Häufigkeit von cyclists sortiert
+
+bikedata %>% filter(temperature > 20 & holiday == TRUE) ## & AND
+
+bikedata %>% filter(temperature > 20| holiday == TRUE) ### | OR 
+
+
+bikedata %>% filter(temperature > 20 %in% c("Sat", "Sun")) ## multiple 
+
+
+### Select
+# Select specific columns
+bikedata %>% select(date,temperature, cyclists )
+# Select a range of columns
+bikedata %>% select(date: temperature )
+# Remove columns with minus sign
+bikedata %>% select(-timestamp , -humidity )
+# Select columns matching a pattern
+bikedata %>% select(starts_with("temp"))
+bikedata %>% select(contains ("day"))
+bikedata %>% select(ends_with("_speed"))
+
+# Helper functions: starts_with(), ends_with(), contains(), matches(), everything()
+
+
+### Mutate - create or modify columns
+
+bikedata %>%
+  mutate(
+    temp_fahrenheit = temperature * 9/5 + 32,
+    is_weekend = weekday %in% c("Sat","Sun"),
+    temp_category = case_when(temperature < 10 ~ "Cold",
+                               temperature < 20 ~ "Mild",
+                               TRUE ~ "Warm") )
+
+
+#### arange
+
+# Ascending order (default)
+bikedata %>% arrange(temperature)
+# Descending order
+bikedata %>% arrange(desc(cyclists))
+# Multiple columns
+bikedata %>% arrange(weekday, desc(temperature)) ##nacheinander 
+
+
+### summarise and group by 
+bikedata %>%
+  group_by(weekday , holiday) %>%
+  summarise (mean_cyclists = mean(cyclists),
+    median_temp = median(temperature),
+    count = n()
+  ) %>% arrange(desc(mean_cyclists))
+
+
+### Data reshaping 
+pivot_longer() ### make data longer # more useful in plotting 
+pivot_wider( #### make data_wider # more useful in data analysis 
+  
+  
+#### Exercise 1
+
+  
+
+
+
+
+
+bikedata %>% group_by(cyclists, season)) 
+
+bikedata$seasonbikedata$seasonbikedata$season
+
+
+bikedata %>%
+  group_by(weekday, holiday) %>%
+  summarise(
+    mean_cyclists = mean(cyclists),
+    median_temp   = median(temperature),
+    count         = n()
+  ) %>%
+  arrange(desc(mean_cyclists))
+
+
+bikedata <- bikedata %>% 
+  mutate(season= case_when(
+    temperature < 10 ~ "Cold",
+    temperature < 20 ~ "Mild",
+    TRUE ~ "Warm"))
+
+bikedata <- bikedata %>% filter(temperature >15) %>% 
+  select(cyclists, temperature, weekday, season)
+
+
+
+df1 <- bikedata %>% 
+  mutate(season= case_when(
+    temperature < 10 ~ "Cold",
+    temperature < 20 ~ "Mild",
+    TRUE ~ "Warm")) %>% 
+      group_by(season) %>% 
+      summarise(avg_cyclists =mean(cyclists)
+      )
+library(lubridate)
+
+bikedata <- bikedata %>%
+  mutate(timestamp = ymd_hms(timestamp, truncated = 3))
+
+bikedata %>% mutate(daytime=hour(timestamp)) %>% 
+  group_by(daytime) %>% 
+  summarise(avg_cyclists = mean(cyclists)) %>% 
+  slice_max(avg_cyclists)
+
+
+
+fairweather <- bikedata %>% filter(!(weekday %in% c("Sat", "Sun")), holiday==FALSE) %>% ggplot(aes(x=temperature, y=cyclists)) + geom_jitter(aes(color=weekday, alpha=0.2, size=5)) + theme_minimal()
+fairweather
+
+?slice_max
+
+
+### multiplots 
+
+multiplots <- bikedata %>% filter(!(weekday %in% c("Sat", "Sun")), holiday==FALSE) %>% 
+  group_by(weekday) %>% 
+  summarise(avg_cyclists = mean(cyclists),
+            avg_temperatur = mean(temperature)) 
+  
+multiplot <- multiplots %>% pivot_longer(
+    cols = c(avg_cyclists, avg_temperatur),
+    names_to = "metric",
+    values_to = "value") %>% 
+  ggplot(aes(x=weekday, y=value, fill=metric)) + geom_col()+
+  facet_wrap(~metric, scales="free_y")
+
+multiplot
+
+
+
